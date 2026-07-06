@@ -1,0 +1,19 @@
+[package]
+name = "mudocos"
+version = "0.0.1"
+edition = "2024"
+authors = ["ROFL FM"]
+license = "MIT"
+
+[dependencies]
+uefi = { version = "0.35", features = ["panic_handler"] }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
